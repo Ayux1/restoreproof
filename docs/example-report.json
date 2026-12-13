@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "postgres_version": "16.2",
+  "baseline": {
+    "customers": 3,
+    "orders": 5,
+    "total_cents": 11095,
+    "paid_orders": 4,
+    "data_sha256": "7ccc3290c425c458d5075110932425c0892e26d44e7922f0c6094a35dbcb773a"
+  },
+  "incident": {
+    "customers": 3,
+    "orders": 3,
+    "total_cents": 7597,
+    "paid_orders": 2,
+    "data_sha256": "33069d61f8c8e485a511c4446572f323a63b9dd9a1475ea931bb9eaaf06cfa6e"
+  },
+  "restored": {
+    "customers": 3,
+    "orders": 5,
+    "total_cents": 11095,
+    "paid_orders": 4,
+    "data_sha256": "7ccc3290c425c458d5075110932425c0892e26d44e7922f0c6094a35dbcb773a"
+  },
+  "archive": {
+    "name": "shop.dump",
+    "size_bytes": 3177,
+    "sha256": "98e80f925f49904fdbdeaae0959025c662cbc76a680373b5750e9d9c314f2261"
+  },
+  "restore_seconds": 0.017851,
+  "restore_time_scope": "pg_restore only; excludes database creation and verification",
+  "scope": "Synthetic local fixture; not a production RTO or RPO claim"
+}

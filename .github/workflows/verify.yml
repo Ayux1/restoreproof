@@ -1,0 +1,20 @@
+name: Verify PostgreSQL recovery
+
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  recovery-drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run verification unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Run the recovery drill in Docker Compose
+        run: bash scripts/run-demo.sh artifacts/ci
+      - name: Print the recovery report
+        run: cat artifacts/ci/report.json

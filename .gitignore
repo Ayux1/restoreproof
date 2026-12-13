@@ -1,0 +1,8 @@
+artifacts/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+.env
+*.dump
+*.dump.sha256

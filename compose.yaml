@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: restoreproof
+      POSTGRES_PASSWORD: ${RESTOREPROOF_DB_PASSWORD:?run the provided wrapper}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "restoreproof", "-d", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [lab]
+networks:
+  lab:
+    internal: true
